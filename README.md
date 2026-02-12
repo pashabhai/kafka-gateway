@@ -2,7 +2,7 @@
 
 This project implements the required flow:
 
-`kafka-gateway -> shortmade -> kafka-gateway -> longdo`
+`kafka-gateway -> shortmade -> longdo`
 
 ## Implemented behavior
 
@@ -18,7 +18,7 @@ This project implements the required flow:
 - `shortmade` consumer:
   - Processes message
   - Changes `msgType` to `longdo`
-  - Forwards to `kafka-gateway`
+  - Forwards to `longdo`
 - `longdo` consumer:
   - Consumes and logs final message
 - Processing model:
