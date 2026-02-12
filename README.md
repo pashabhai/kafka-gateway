@@ -85,3 +85,25 @@ APP_PUBLISHER_ENABLED=true APP_PUBLISHER_COUNT=50 mvn spring-boot:run
 - `src/main/java/com/example/kafkagateway/service/SampleMessagePublisher.java`
 - `src/main/java/com/example/kafkagateway/config/KafkaTopicConfig.java`
 - `docker-compose.yml`
+
+## Flow Summary
+
+| Metric | Count |
+|---|---:|
+| Gateway -> shortmade | 26 |
+| Shortmade -> longdo | 26 |
+| Gateway -> longdo (direct longdo msgs) | 24 |
+| Longdo consumed | 50 |
+
+### By Partition
+
+| Partition | Gateway->shortmade | Shortmade->longdo | Gateway->longdo | Longdo consumed |
+|---:|---:|---:|---:|---:|
+| 0 | 7 | 7 | 4 | 11 |
+| 1 | 7 | 7 | 6 | 13 |
+| 2 | 2 | 2 | 5 | 7 |
+| 3 | 6 | 6 | 3 | 9 |
+| 4 | 4 | 4 | 6 | 10 |
+| Total | 26 | 26 | 24 | 50 |
+
+This matches the corrected flow `kafka-gateway -> shortmade -> longdo` plus direct longdo messages from publisher.
